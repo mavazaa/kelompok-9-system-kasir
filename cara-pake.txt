@@ -1,0 +1,4 @@
+java -cp out/production/Tugas-Kelompok-9-PBO toko.app.MainApp 
+
+
+ketik Alt + D buat buka panel uml
