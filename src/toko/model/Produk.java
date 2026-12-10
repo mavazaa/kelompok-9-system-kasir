@@ -1,9 +1,9 @@
 package toko.model;
 
 public abstract class Produk {
-    protected String kode;
-    protected String nama;
-    protected double harga;
+    private String kode;
+    private String nama;
+    private double harga;
 
     public Produk(String kode, String nama, double harga) {
         this.kode = kode;
@@ -15,8 +15,8 @@ public abstract class Produk {
     public String getNama() { return nama; }
     public double getHarga() { return harga; }
 
-    public abstract double getPajak(); // pajak per 1 unit
+    public abstract double getPajak();
 
     @Override
-    public String toString() { return nama; } // dipakai JComboBox
+    public String toString() { return nama; }
 }
