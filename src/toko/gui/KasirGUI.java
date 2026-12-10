@@ -32,7 +32,6 @@ public class KasirGUI extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(8, 8));
 
-        // Panel atas: pilih produk
         JPanel atas = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
         cmbProduk = new JComboBox<>(new Produk[]{
@@ -53,7 +52,6 @@ public class KasirGUI extends JFrame {
 
         add(atas, BorderLayout.NORTH);
 
-        // Tengah: tabel keranjang
         model = new DefaultTableModel(
                 new String[]{"Nama", "Qty", "Harga", "Subtotal"}, 0
         );
@@ -61,10 +59,8 @@ public class KasirGUI extends JFrame {
         tabel = new JTable(model);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
 
-        // Panel bawah
         JPanel bawah = new JPanel(new BorderLayout(5, 5));
 
-        // Rincian pembayaran
         JPanel rincian = new JPanel(new GridLayout(4, 2, 5, 5));
         rincian.setBorder(
                 BorderFactory.createTitledBorder("Rincian Pembayaran")
@@ -87,7 +83,6 @@ public class KasirGUI extends JFrame {
         rincian.add(new JLabel("Total:"));
         rincian.add(lblTotal);
 
-        // Panel kontrol
         JPanel kontrol = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
         cmbDiskon = new JComboBox<>(
@@ -106,7 +101,6 @@ public class KasirGUI extends JFrame {
         kontrol.add(btnCetak);
         kontrol.add(btnReset);
 
-        // Area struk
         areaStruk = new JTextArea(14, 32);
         areaStruk.setFont(
                 new Font("Monospaced", Font.PLAIN, 13)
@@ -126,7 +120,6 @@ public class KasirGUI extends JFrame {
 
         add(bawah, BorderLayout.SOUTH);
 
-        // Event tombol
         btnTambah.addActionListener(e -> tambahItem());
         btnCetak.addActionListener(e -> cetakStruk());
         btnReset.addActionListener(e -> reset());
@@ -135,7 +128,6 @@ public class KasirGUI extends JFrame {
 
     }
 
-    // Format angka menjadi rupiah
     private String formatRupiah(double nilai) {
 
         return String.format(
@@ -145,7 +137,6 @@ public class KasirGUI extends JFrame {
         );
     }
 
-    // Menambahkan produk
     private void tambahItem() {
 
         try {
@@ -185,7 +176,6 @@ public class KasirGUI extends JFrame {
         }
     }
 
-    // Menghitung rincian pembayaran
     private void updateRincian() {
 
         double subtotal = 0;
@@ -213,7 +203,6 @@ public class KasirGUI extends JFrame {
 
     }
 
-    // Proses cetak struk
     private void cetakStruk() {
 
         if (keranjang.isEmpty()) {
@@ -228,7 +217,6 @@ public class KasirGUI extends JFrame {
 
         try {
 
-            // Membaca pembayaran dengan atau tanpa titik
             String inputBayar = txtBayar.getText()
                     .trim()
                     .replace(".", "")
@@ -236,7 +224,6 @@ public class KasirGUI extends JFrame {
 
             double bayar = Double.parseDouble(inputBayar);
 
-            // Memilih diskon
             Diskon diskon = cmbDiskon.getSelectedIndex() == 1
                     ? new DiskonMember()
                     : new TanpaDiskon();
@@ -259,12 +246,10 @@ public class KasirGUI extends JFrame {
                 return;
             }
 
-            // Menampilkan struk
             String struk = t.cetakStruk();
 
             areaStruk.setText(struk);
 
-            // Menyimpan struk ke file
             new StrukWriter().simpanKeFile(
                     struk,
                     "struk.txt"
@@ -292,7 +277,6 @@ public class KasirGUI extends JFrame {
         }
     }
 
-    // Reset transaksi
     private void reset() {
 
         keranjang.clear();

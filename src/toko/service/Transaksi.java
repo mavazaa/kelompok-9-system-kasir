@@ -4,66 +4,82 @@ import toko.model.ItemBelanja;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 
 public class Transaksi {
-    private List<ItemBelanja> items = new ArrayList<>();
+    private ArrayList<ItemBelanja> items = new ArrayList<>();
     private Diskon diskon;
     private double bayar;
 
-    public Transaksi(Diskon diskon) { this.diskon = diskon; }
+    public Transaksi(Diskon diskon) {
+        this.diskon = diskon;
+    }
 
-    public void tambah(ItemBelanja item) { items.add(item); }
-    public void setBayar(double bayar) { this.bayar = bayar; }
+    public void tambah(ItemBelanja item) {
+        items.add(item);
+    }
+
+    public void setBayar(double bayar) {
+        this.bayar = bayar;
+    }
 
     public double getSubtotal() {
-        double t = 0;
-        for (ItemBelanja i : items) t += i.getSubtotal();
-        return t;
+        double total = 0;
+        for (ItemBelanja i : items) {
+            total += i.getSubtotal();
+        }
+        return total;
     }
 
-    public double getDiskon() { return diskon.hitung(getSubtotal()); }
+    public double getDiskon() {
+        return diskon.hitung(getSubtotal());
+    }
 
     public double getTotalPajak() {
-        double t = 0;
-        for (ItemBelanja i : items) t += i.getPajak();
-        return t;
+        double total = 0;
+        for (ItemBelanja i : items) {
+            total += i.getPajak();
+        }
+        return total;
     }
 
-    public double getTotal() { return getSubtotal() - getDiskon() + getTotalPajak(); }
-    public double getKembalian() { return bayar - getTotal(); }
-
-    private String rp(double v) {
-        return String.format(Locale.forLanguageTag("id-ID"), "%,.0f", v);
+    public double getTotal() {
+        return getSubtotal() - getDiskon() + getTotalPajak();
     }
 
-    private String baris(String label, double nilai) {
-        return String.format("%-18s%12s%n", label, rp(nilai));
+    public double getKembalian() {
+        return bayar - getTotal();
+    }
+
+    // mengubah angka menjadi format rupiah, contoh: Rp 10.000
+    public String rp(double nilai) {
+        String angka = String.format("%,d", (long) nilai);
+        return "Rp " + angka.replace(",", ".");
     }
 
     public String cetakStruk() {
-        StringBuilder sb = new StringBuilder();
-        String tgl = LocalDateTime.now()
-                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+        // mengambil tanggal dan jam saat struk dicetak
+        LocalDateTime sekarang = LocalDateTime.now();
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        String tanggal = sekarang.format(format);
 
-        sb.append("========== TOKO Qaromah ==========\n");
-        sb.append(tgl).append("\n");
-        sb.append("--------------------------------\n");
+        String struk = "===== TOKO QAROMAH =====\n";
+        struk += tanggal + "\n";
+        struk += "------------------------\n";
+
         for (ItemBelanja i : items) {
-            sb.append(String.format("%-12s %2d x %10s%n",
-                    i.getProduk().getNama(), i.getQty(), rp(i.getProduk().getHarga())));
-            sb.append(String.format("%30s%n", rp(i.getSubtotal())));
+            struk += i.getProduk().getNama() + " x" + i.getQty()
+                    + " = " + rp(i.getSubtotal()) + "\n";
         }
-        sb.append("--------------------------------\n");
-        sb.append(baris("Subtotal", getSubtotal()));
-        sb.append(baris("Diskon", getDiskon()));
-        sb.append(baris("Pajak", getTotalPajak()));
-        sb.append(baris("TOTAL", getTotal()));
-        sb.append(baris("Bayar", bayar));
-        sb.append(baris("Kembali", getKembalian()));
-        sb.append("================================\n");
-        sb.append("   Terima kasih sudah belanja!\n");
-        return sb.toString();
+
+        struk += "------------------------\n";
+        struk += "Subtotal : " + rp(getSubtotal()) + "\n";
+        struk += "Diskon   : " + rp(getDiskon()) + "\n";
+        struk += "Pajak    : " + rp(getTotalPajak()) + "\n";
+        struk += "TOTAL    : " + rp(getTotal()) + "\n";
+        struk += "Bayar    : " + rp(bayar) + "\n";
+        struk += "Kembali  : " + rp(getKembalian()) + "\n";
+        struk += "------------------------\n";
+        struk += "Terima kasih sudah belanja!\n";
+        return struk;
     }
 }
