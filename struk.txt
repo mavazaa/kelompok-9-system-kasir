@@ -1,20 +1,14 @@
 ========== TOKO Qaromah ==========
-09/12/2026 13:38
+13/12/2026 13:17
 --------------------------------
 Nasi Goreng   1 x     15.000
                         15.000
-Nasi Goreng   1 x     15.000
-                        15.000
-Nasi Goreng   1 x     15.000
-                        15.000
-Nasi Goreng  1234 x     15.000
-                    18.510.000
 --------------------------------
-Subtotal            18.555.000
+Subtotal                15.000
 Diskon                       0
-Pajak                1.855.500
-TOTAL               20.410.500
-Bayar             1.290.000.000
-Kembali           1.269.589.500
+Pajak                    1.500
+TOTAL                   16.500
+Bayar                  150.000
+Kembali                133.500
 ================================
    Terima kasih sudah belanja!
