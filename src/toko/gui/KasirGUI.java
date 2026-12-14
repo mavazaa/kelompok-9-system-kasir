@@ -1,4 +1,3 @@
-
 package toko.gui;
 
 import toko.model.*;
@@ -250,10 +249,9 @@ public class KasirGUI extends JFrame {
 
             areaStruk.setText(struk);
 
-            new StrukWriter().simpanKeFile(
-                    struk,
-                    "struk.txt"
-            );
+            new StrukWriter().simpanKeFile(struk, "struk.txt");
+
+            areaStruk.print();
 
             JOptionPane.showMessageDialog(
                     this,
@@ -267,11 +265,11 @@ public class KasirGUI extends JFrame {
                     "Bayar harus berupa angka"
             );
 
-        } catch (java.io.IOException ex) {
+        } catch (Exception ex) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Gagal menyimpan file struk"
+                    "Terjadi kesalahan: " + ex.getMessage()
             );
 
         }
